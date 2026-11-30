@@ -1,7 +1,6 @@
-"""API 门面：把各业务域的接口对象聚合在一起。
+"""API 门面：聚合 auth / products / orders 三个接口对象。
 
-用例里通过 `api.auth.register(...)` / `api.orders.create(...)` 调用，
-读起来像业务文档，这就是 Page Object 模式的价值。
+用例通过 `api.auth.register(...)`、`api.orders.create(...)` 调用。
 """
 from .auth_api import AuthApi
 from .order_api import OrderApi

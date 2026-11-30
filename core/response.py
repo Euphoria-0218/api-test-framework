@@ -1,7 +1,6 @@
-"""统一响应对象：把 requests.Response 包一层，提供业务友好的访问方法。
+"""统一响应对象：把 requests.Response 包一层。
 
-这是"断言覆盖状态码 + 业务码 + 关键字段"的基础——用例里只跟 Response 打交道，
-不直接碰 requests 的细节。
+用例只跟 Response 打交道，不直接碰 requests 的细节。
 """
 from .exceptions import HTTPStatusError, BusinessCodeError
 
