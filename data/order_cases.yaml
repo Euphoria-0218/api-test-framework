@@ -1,0 +1,14 @@
+# 订单-创建校验用例（数据驱动）
+test_create_order_validation:
+  - id: missing_product_id
+    payload: {quantity: 1}
+    expected: {status: 400, code: 5001}
+  - id: zero_quantity
+    payload: {product_id: 1, quantity: 0}
+    expected: {status: 400, code: 5001}
+  - id: negative_quantity
+    payload: {product_id: 1, quantity: -2}
+    expected: {status: 400, code: 5001}
+  - id: quantity_as_string
+    payload: {product_id: 1, quantity: "2"}
+    expected: {status: 400, code: 5001}

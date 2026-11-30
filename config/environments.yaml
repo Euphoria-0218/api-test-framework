@@ -1,0 +1,26 @@
+# 多环境配置：common 是公共配置，environments 下按 TEST_ENV 切换。
+common:
+  timeout: 10                 # 单次请求超时（秒）
+  retry:
+    max: 2                    # 连接/5xx 的重试次数
+    backoff: 0.5              # 退避系数
+  db:
+    type: sqlite              # sqlite | mysql（sqlite 用于一键运行，mysql 需另装驱动）
+    path: ""                  # sqlite 文件路径，运行时由 conftest 指定
+    host: ""
+    port: 3306
+    user: ""
+    password: ""
+    name: ""
+
+environments:
+  dev:
+    base_url: "http://127.0.0.1:8000"
+    account:
+      username: demo_user
+      password: demo_pass_123
+  prod:
+    base_url: "https://api.example.com"
+    account:
+      username: ""
+      password: ""

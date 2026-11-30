@@ -1,0 +1,11 @@
+# 商品-搜索用例（数据驱动）
+test_product_search:
+  - id: hit_keyword
+    keyword: "键盘"
+    expect_hit: true
+  - id: miss_keyword
+    keyword: "不存在的商品XYZ"
+    expect_hit: false
+  - id: empty_keyword
+    keyword: ""
+    expect_hit: true

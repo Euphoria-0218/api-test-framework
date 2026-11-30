@@ -1,0 +1,15 @@
+# 认证-注册校验用例（数据驱动）
+# key 对应 testcases/test_auth.py 里的测试函数名；新增用例只需加一行 YAML。
+test_register_validation:
+  - id: missing_username
+    payload: {password: "Aa12345678", email: "m1@example.com"}
+    expected: {status: 400, code: 1001}
+  - id: missing_password
+    payload: {username: "miss_pwd", email: "m2@example.com"}
+    expected: {status: 400, code: 1001}
+  - id: invalid_email
+    payload: {username: "bad_email", password: "Aa12345678", email: "not-an-email"}
+    expected: {status: 400, code: 1001}
+  - id: short_password
+    payload: {username: "short_pwd", password: "123", email: "m4@example.com"}
+    expected: {status: 400, code: 1003}
